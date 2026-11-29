@@ -1,14 +1,14 @@
 cask "imfile-desktop" do
-  version "2.3.4"
+  version "2.3.5"
   # macOS ships "imFile-<version>-arm64-mac.zip" (Apple Silicon) and
   # "imFile-<version>-mac.zip" (Intel); Linux ships
   # "imFile-<version>-arm64.AppImage" (aarch64) and
   # "imFile-<version>.AppImage" (x86_64). Both OSes share one `sha256` stanza
   # so Homebrew picks the key matching the platform it is installing on.
-  sha256 arm:          "b588c862488ae2d7c3772456305d91f757de90305749a368caad3305f21c41d6",
-         intel:        "8a3fd4be1a16f7d39fd79f63b14e375d4ecb7cf07d835e26fc109360d0a006e1",
-         arm64_linux:  "f24d1914cc317938bd3e0e26d3b26bbe20984bbfbcd2a023ca62274bf889f762",
-         x86_64_linux: "d241e5bb0f3c5a58e15ecf8cc61c135c1ac07c2a69c8f7e4a6453b05bb074d19"
+  sha256 arm:          "a10fcd66e9ab458665742ea74cccfac6153dc4c6e453c67c0d9e6dc5d14a6575",
+         intel:        "36ef2c4acb32909c2d7e2fc156256b686fd5ce031ce032f182d265027d80b67d",
+         arm64_linux:  "44730627bc78531fe4fa54b81343948863901183cfbad58c043cdabe521f52e9",
+         x86_64_linux: "0a3664f2d392c4ad5313e6c2ee1899e6e2602642e71bf64d572230b35055567b"
 
   on_macos do
     arch arm: "arm64-mac", intel: "mac"
