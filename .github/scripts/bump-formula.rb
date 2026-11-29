@@ -39,6 +39,66 @@ abort "usage: bump-formula.rb <formula> <new-version>" if name.nil? || new_versi
 file = "Formula/#{name}.rb"
 contents = File.read(file)
 
+# Formulae pinned to a build-stamped directory (upstream renames the release
+# directory on every build: "…/download/<os>/<arch>/<unix-ts>_<version>/<asset>")
+# cannot be rewritten from the version alone. The server's
+# "…/redirect/latest/<os>/<arch>/release/<asset>" alias redirects to the current
+# directory, so follow it and repin every `url`/`sha256` pair — resources
+# included, otherwise ffprobe/ffplay would keep pointing at the previous build.
+STAMPED_URL = %r{\A(?<origin>https://[^/]+)/download/(?<platform>[^/]+/[^/]+)/\d+_(?<version>[^/"]+)/(?<asset>[^/"]+)\z}.freeze
+STAMP_PAIR = /^\s*url\s+"([^"]+)"\n\s*sha256\s+"([0-9a-f]{64})"/.freeze
+
+def resolve_stamped(url, new_version)
+  origin, platform, version, asset = STAMPED_URL.match(url)&.captures
+  abort "bump-formula: malformed stamped URL #{url}" if version.nil?
+
+  alias_url = "#{origin}/redirect/latest/#{platform}/release/#{asset}"
+  target, err, status = Open3.capture3("curl", "-fsS", "-o", "/dev/null", "-w", "%{redirect_url}", alias_url)
+  abort "bump-formula: #{alias_url} failed: #{err.strip}" unless status.success?
+
+  target = target.strip
+  resolved = STAMPED_URL.match(target)&.[](:version)
+  abort "bump-formula: #{alias_url} redirected to an unexpected path #{target}" if resolved.nil?
+
+  [target, resolved]
+end
+
+if contents.scan(/^\s*url\s+"([^"]+)"/).flatten.any? { |url| STAMPED_URL.match?(url) }
+  pairs = contents.scan(STAMP_PAIR)
+  abort "#{name}: stamped URLs must be followed by their `sha256`" if pairs.empty?
+
+  old_version = STAMPED_URL.match(pairs.first.first)&.[](:version)
+  rewritten = pairs.map do |url, old_sha|
+    new_url, resolved = resolve_stamped(url, new_version)
+    # A platform whose build under the alias still reports the old version means
+    # upstream has not published everywhere yet: leave the formula alone and let
+    # the next scheduled run pick it up.
+    if resolved != new_version
+      puts "#{name}: #{url.split("/")[4..5].join("/")} still on #{resolved}, waiting for #{new_version}"
+      exit 0
+    end
+
+    tmp = "/tmp/bump-formula-download"
+    _out, err, status = Open3.capture3("curl", "-fsSL", "-o", tmp, new_url)
+    abort "#{name}: download failed for #{new_url}: #{err.strip}" unless status.success?
+
+    [url, new_url, old_sha, Digest::SHA256.file(tmp).hexdigest]
+  end
+
+  updated = contents
+  rewritten.each { |url, new_url, old_sha, new_sha| updated = updated.gsub(url, new_url).gsub(old_sha, new_sha) }
+  File.write(file, updated)
+  puts "#{name}: #{old_version} -> #{new_version} (#{rewritten.size} urls repinned)"
+
+  git_add = Open3.capture3("git", "add", file).last
+  abort "#{name}: git add failed" unless git_add.success?
+
+  git_commit = Open3.capture3("git", "commit", "-m", "#{name} #{new_version}").last
+  abort "#{name}: git commit failed" unless git_commit.success?
+
+  exit 0
+end
+
 old_version = contents[/^\s*version\s+"([^"]+)"/, 1]
 
 # Formulae pinned by hardcoded release tags carry no `version` stanza — audit
