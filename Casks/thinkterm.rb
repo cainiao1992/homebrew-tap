@@ -1,9 +1,9 @@
 cask "thinkterm" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.6.2"
-  sha256 arm:   "904b9b68864fd4fdee91191afa47705c77561b7d0050cccd3ffad2081604105a",
-         intel: "11122823b8a47d8a27307f4f5addd021e3b80db3d3d4b0b9fff4a940c919b87b"
+  version "0.6.3"
+  sha256 arm:   "68cfaeed06b82e12e870361717b9683f73192b2f8f5640662e4b183cfe0f3ec6",
+         intel: "555b64dd9f2ece5b544a76dae715d92f480a7f7dc5d9e7f42ac51cd4b04c069e"
 
   url "https://github.com/RoversX/ThinkTerm/releases/download/#{version}/ThinkTerm-macos-#{arch}-#{version}.zip"
   name "ThinkTerm"
