@@ -1,9 +1,9 @@
 cask "rayburst" do
-  version "4.1.2"
-  sha256 arm:          "ed54a1d1bf0d4b0819aa24c7ee4c662f5e1e1e4555ef48f8e6299a3ea8cc6d1c",
-         intel:        "c9892990659893bba7737eb68daf801864a861e8e180f3ef9987ebeb3c9f1c8a",
-         arm64_linux:  "ec0fd742aac2bae558796748514f83c97ff9bf2fa946ae119a45b05445dd45dc",
-         x86_64_linux: "84f3cc8797ec03119f7049b50ee151dcba74c55d21f26496f63d6b781fb4a52d"
+  version "4.1.3"
+  sha256 arm:          "4f82b8479475d955db0a1f145d6194e801f3edf8d45afb3a68f49fc4c09f8c1b",
+         intel:        "6bb9870545bd692643ab83f9b8a97d454181711664aa9fd058fbb44d40067855",
+         arm64_linux:  "ebe88e044f0f4cb75e2be9a0c99dfeebe76044fe039f328f07a47d5d2955a9da",
+         x86_64_linux: "ad179fe9ad9296f00e29e1adbbfe27bdc2432e7c3b681f07821f312c3db7770e"
 
   on_macos do
     # Upstream ships separate per-architecture DMGs rather than a universal one.
