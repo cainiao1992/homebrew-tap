@@ -15,19 +15,19 @@ class Kuna < Formula
   # so arm64 Linux keeps the glibc build.
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/Noelo-Lab/kuna/releases/download/v1.1007/kuna-v1.1007-macos-arm64.tar.gz"
-      sha256 "4cb6ab7d02f9e364c61776b752f0ec89e9ba9fb9b1a033dd2a9a396f74b45087"
+      url "https://github.com/Noelo-Lab/kuna/releases/download/v1.1009/kuna-v1.1009-macos-arm64.tar.gz"
+      sha256 "3f14bd680a76795a4ea56139e4e4adf573a76a728c4b4fba66bf6bb2a78461c3"
     else
-      url "https://github.com/Noelo-Lab/kuna/releases/download/v1.1007/kuna-v1.1007-macos-x86_64.tar.gz"
-      sha256 "8431860363f57a6ae6b492e9788c47b95b5d75efc9c667757e89150f853307eb"
+      url "https://github.com/Noelo-Lab/kuna/releases/download/v1.1009/kuna-v1.1009-macos-x86_64.tar.gz"
+      sha256 "f3d82667925861f8ca1c3980ee802a1d24856afb19359d771789f5f69db0959f"
     end
   elsif OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/Noelo-Lab/kuna/releases/download/v1.1007/kuna-v1.1007-linux-arm64.tar.gz"
-      sha256 "e6a321a61105284bda8b1118307a9d6b301ce42b5bedf3d986aa73ea1c27e878"
+      url "https://github.com/Noelo-Lab/kuna/releases/download/v1.1009/kuna-v1.1009-linux-arm64.tar.gz"
+      sha256 "a0da9dcc562eacfce1714f6047ef15b112d678e4dd5b419d24badab9c61173bb"
     else
-      url "https://github.com/Noelo-Lab/kuna/releases/download/v1.1007/kuna-v1.1007-linux-x86_64-musl.tar.gz"
-      sha256 "86ee8a3620c755f7260161352f3bb3a69feb4045b6e5604ee58f77e4d0cc2ee3"
+      url "https://github.com/Noelo-Lab/kuna/releases/download/v1.1009/kuna-v1.1009-linux-x86_64-musl.tar.gz"
+      sha256 "e1befbe0becb5d99700bc058ec31b7503b2ebcedb4b2d8cdfc1ea10068220889"
     end
   end
 
