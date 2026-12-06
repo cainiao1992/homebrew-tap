@@ -1,9 +1,9 @@
 cask "thinkterm" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.6.6"
-  sha256 arm:   "2b6e1cb16302a625e1d0797e370f3c8520f77b1c189069b93ed8e0de46f3699e",
-         intel: "977dfaa7ceb2f97fdb0119ee8785b5ecc83a1dd0ba9d13f45aba5e8595b9ede7"
+  version "0.6.8"
+  sha256 arm:   "f6b129964fe5f22fc577f1d9bdf62f62f52d8c46115a0d518ea40a28681e4e1a",
+         intel: "b4bea5f82578ea55718a5509c224a7534539b74a48c894c252b934555187607b"
 
   url "https://github.com/RoversX/ThinkTerm/releases/download/#{version}/ThinkTerm-macos-#{arch}-#{version}.zip"
   name "ThinkTerm"
@@ -17,7 +17,10 @@ cask "thinkterm" do
 
   # The app checks GitHub releases and updates itself.
   auto_updates true
-  conflicts_with cask: ["wezterm", "wezterm@nightly"]
+  conflicts_with cask: [
+    "wezterm",
+    "wezterm@nightly",
+  ]
   depends_on macos: :sonoma
 
   app "ThinkTerm-macos-#{arch}-#{version}/ThinkTerm.app"
