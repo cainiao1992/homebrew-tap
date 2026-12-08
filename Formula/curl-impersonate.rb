@@ -13,19 +13,19 @@ class CurlImpersonate < Formula
   # are compiled in statically) and need GLIBC_2.17 or newer.
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.1/curl-impersonate-v2.4.1.arm64-macos.tar.gz"
-      sha256 "e80bb11c6ae2de8be87870051c1ecd80cba79ac5b0757fc93fe99ebfaeab22ac"
+      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.2/curl-impersonate-v2.4.2.arm64-macos.tar.gz"
+      sha256 "9ee558d645486781105c97195bb261540339f40b2275fdb416b29718f537f6ee"
     else
-      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.1/curl-impersonate-v2.4.1.x86_64-macos.tar.gz"
-      sha256 "691fbd66d65ff5a1b2f3f6f604541a7348fbd059da32bb88934f21c021ba102e"
+      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.2/curl-impersonate-v2.4.2.x86_64-macos.tar.gz"
+      sha256 "02d96d9a5ffd6f0a62431a9a69add5183a640eb90405064f8eb85f9f534cb5c0"
     end
   elsif OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.1/curl-impersonate-v2.4.1.aarch64-linux-gnu.tar.gz"
-      sha256 "2cac36874c8451d38411cf61ff86c5b66c76828380d949c2f2a35c92a0b6e2c5"
+      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.2/curl-impersonate-v2.4.2.aarch64-linux-gnu.tar.gz"
+      sha256 "edcb1cb8d218a7ed64bd23d6b769e6a1102d4bc8c15d6afac5b946261e0a339c"
     else
-      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.1/curl-impersonate-v2.4.1.x86_64-linux-gnu.tar.gz"
-      sha256 "cf56b16060d2a1055567e26fe84f566f8239c7a6f82d62e23044a624de98c599"
+      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.2/curl-impersonate-v2.4.2.x86_64-linux-gnu.tar.gz"
+      sha256 "e188d0f777afe0f084371d51363fc5afa75d4131855b4cd465ff2ac5712829c3"
     end
   end
 
