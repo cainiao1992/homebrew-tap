@@ -1,5 +1,5 @@
 class Apkeditor < Formula
-  desc "APK editor for parsing, decoding, and editing Android APK files"
+  desc "Tool for parsing, decoding, and editing Android APK files"
   homepage "https://github.com/REAndroid/APKEditor"
   url "https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar"
   sha256 "a9cd40df818845456be6d696de6110c89edf4b0a0580cb83438ed6b25a366e67"

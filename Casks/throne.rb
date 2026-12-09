@@ -15,13 +15,14 @@ cask "throne" do
     strategy :github_latest
   end
 
-  # The upstream release is ad-hoc signed; without removing the Homebrew
-  # quarantine attribute macOS reports the bundle as "damaged".
-  depends_on :macos
+  # The upstream app's Info.plist declares macOS 14.0 as the minimum version.
+  depends_on macos: :sonoma
 
   # The release zip nests the bundle under a "Throne/" directory.
   app "Throne/Throne.app"
 
+  # The upstream release is ad-hoc signed; without removing the Homebrew
+  # quarantine attribute macOS reports the bundle as "damaged".
   postflight_steps do
     run "xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Throne.app"]
   end

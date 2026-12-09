@@ -11,20 +11,25 @@ class CurlImpersonate < Formula
   # Upstream publishes one tarball per OS/architecture pair. The Linux builds
   # link only against glibc (zlib, brotli, zstd, nghttp2, BoringSSL and c-ares
   # are compiled in statically) and need GLIBC_2.17 or newer.
+  # Upstream publishes one tarball per OS/architecture pair. The Linux builds
+  # link only against glibc (zlib, brotli, zstd, nghttp2, BoringSSL and c-ares
+  # are compiled in statically) and need GLIBC_2.17 or newer.
+  base_url = "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.2/curl-impersonate-v2.4.2"
+
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.2/curl-impersonate-v2.4.2.arm64-macos.tar.gz"
+      url "#{base_url}.arm64-macos.tar.gz"
       sha256 "9ee558d645486781105c97195bb261540339f40b2275fdb416b29718f537f6ee"
     else
-      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.2/curl-impersonate-v2.4.2.x86_64-macos.tar.gz"
+      url "#{base_url}.x86_64-macos.tar.gz"
       sha256 "02d96d9a5ffd6f0a62431a9a69add5183a640eb90405064f8eb85f9f534cb5c0"
     end
   elsif OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.2/curl-impersonate-v2.4.2.aarch64-linux-gnu.tar.gz"
+      url "#{base_url}.aarch64-linux-gnu.tar.gz"
       sha256 "edcb1cb8d218a7ed64bd23d6b769e6a1102d4bc8c15d6afac5b946261e0a339c"
     else
-      url "https://github.com/lexiforest/curl-impersonate/releases/download/v2.4.2/curl-impersonate-v2.4.2.x86_64-linux-gnu.tar.gz"
+      url "#{base_url}.x86_64-linux-gnu.tar.gz"
       sha256 "e188d0f777afe0f084371d51363fc5afa75d4131855b4cd465ff2ac5712829c3"
     end
   end
