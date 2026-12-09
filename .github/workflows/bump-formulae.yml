@@ -84,9 +84,13 @@ jobs:
                 "$name"; then
                 FAILED+=("$name")
               fi
-            elif grep -qE '^\s+(if OS\.mac\?|on_macos|on_linux|if Hardware::CPU)' "Formula/$name.rb"; then
-              # Multi-variant formula: `brew bump-formula-pr` only rewrites the
-              # root `url`/`sha256`, leaving per-platform overrides stale.
+            elif ! grep -qE '^\s*version\s+"' "Formula/$name.rb" ||
+                 grep -qE '^\s+(if OS\.mac\?|on_macos|on_linux|if Hardware::CPU)' "Formula/$name.rb"; then
+              # Formulae without an explicit `version` stanza get their version
+              # from the release tag, so route them through the custom script.
+              # Multi-variant formulae also need it: `brew bump-formula-pr` only
+              # rewrites the root `url`/`sha256`, leaving per-platform overrides
+              # stale.
               if ! brew ruby .github/scripts/bump-formula.rb "$name" "$version"; then
                 FAILED+=("$name")
               fi
