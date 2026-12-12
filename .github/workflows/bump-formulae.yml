@@ -82,7 +82,14 @@ jobs:
                 --commit \
                 --version="$version" \
                 "$name"; then
-                FAILED+=("$name")
+                # bump-cask-pr skips casks whose `sha256` stanzas sit inside
+                # nested OS/arch blocks and then fails with "Unable to update
+                # cask"; multi-variant casks need that nesting, so re-download
+                # their variants with the tap script instead.
+                echo "bump-cask-pr could not update $name; retrying with bump-cask.rb"
+                if ! brew ruby .github/scripts/bump-cask.rb "$name" "$version"; then
+                  FAILED+=("$name")
+                fi
               fi
             elif ! grep -qE '^\s*version\s+"' "Formula/$name.rb" ||
                  grep -qE '^\s+(if OS\.mac\?|on_macos|on_linux|if Hardware::CPU)' "Formula/$name.rb"; then

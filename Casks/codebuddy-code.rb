@@ -18,28 +18,22 @@ cask "codebuddy-code" do
   end
   on_linux do
     on_arm do
-      musl = File.exist?("/lib/libc.musl-aarch64.so.1") || `ldd /bin/ls 2>&1`.include?("musl")
-      libc = musl ? "_musl" : ""
-      digest = if musl
-        "7a3913836fdb6d5a5ed6d425c27949205f60e02bc26d57b2c1e56801178425a7"
+      if File.exist?("/lib/libc.musl-aarch64.so.1") || `ldd /bin/ls 2>&1`.include?("musl")
+        sha256 "7a3913836fdb6d5a5ed6d425c27949205f60e02bc26d57b2c1e56801178425a7"
+        url "#{base_url}_Linux_arm64_musl.tar.gz"
       else
-        "6d2a43b16ab38c8f778f79e65df7ba970297841b84c5367c0b8e29b5300837ca"
+        sha256 "6d2a43b16ab38c8f778f79e65df7ba970297841b84c5367c0b8e29b5300837ca"
+        url "#{base_url}_Linux_arm64.tar.gz"
       end
-
-      sha256 digest
-      url "#{base_url}_Linux_arm64#{libc}.tar.gz"
     end
     on_intel do
-      musl = File.exist?("/lib/libc.musl-x86_64.so.1") || `ldd /bin/ls 2>&1`.include?("musl")
-      libc = musl ? "_musl" : ""
-      digest = if musl
-        "b04607ecbbbd38099bd7b697550e49e9c155d1d4357cfa00512a6fbf0ebf20d1"
+      if File.exist?("/lib/libc.musl-x86_64.so.1") || `ldd /bin/ls 2>&1`.include?("musl")
+        sha256 "b04607ecbbbd38099bd7b697550e49e9c155d1d4357cfa00512a6fbf0ebf20d1"
+        url "#{base_url}_Linux_x86_64_musl.tar.gz"
       else
-        "c5b8535e05759648803d86edc9f61664dbf97b04e67f470502a377ab765c3a45"
+        sha256 "c5b8535e05759648803d86edc9f61664dbf97b04e67f470502a377ab765c3a45"
+        url "#{base_url}_Linux_x86_64.tar.gz"
       end
-
-      sha256 digest
-      url "#{base_url}_Linux_x86_64#{libc}.tar.gz"
     end
   end
 
