@@ -1,5 +1,5 @@
 cask "codearts" do
-  version "26.11.33"
+  version "26.12.5"
 
   # Every build lives in the same directory and differs only in the
   # OS/architecture suffix.
@@ -7,16 +7,16 @@ cask "codearts" do
 
   on_macos do
     on_arm do
-      sha256 "bc1fc2db6c5212cf748ba2dd13e1aa0b2502b3e1d7a353f3bf29f5ae6147b3f4"
+      sha256 "b2b9f9948a0d3bd8c3201966366ddf22852589ef0fcd6cbe06af2690f719bcef"
       url "#{base_url}-darwin-arm64.tar.gz"
     end
 
     on_intel do
       if Hardware::CPU.avx2?
-        sha256 "2db9a295c803de4c9ad14b92a5206faa79a122d9600be3b7bb129ec855decb93"
+        sha256 "e3034e7439f116b5b206f8870de3e706adff2b8466bef67f56a1918bcfc6a3ce"
         url "#{base_url}-darwin-x64.tar.gz"
       else
-        sha256 "194fc2b8761af466d72d18bcdca21a3765f1dcc2af0bb162367b32e959bb2bd3"
+        sha256 "d2ffe2ba08bd1ab98351864d40ed3d255d819af4b36639a8cbbeff8e4ac82ce2"
         url "#{base_url}-darwin-x64-baseline.tar.gz"
       end
     end
@@ -24,15 +24,15 @@ cask "codearts" do
   end
   on_linux do
     on_arm do
-      sha256 "b4e13205d020c062c1f559d6b10c5ffac73e9749eae34e2d9abecf565cc67910"
+      sha256 "a823126a6b20ab74e15f1c897abf6054c5a55a8f63d832e36859c03c3fb63db4"
       url "#{base_url}-linux-arm64.tar.gz"
     end
     on_intel do
       if Hardware::CPU.avx2?
-        sha256 "92c147ddb40deec86af693445518eb83d636153aca0f93239b8973a9dd77bc5e"
+        sha256 "e1b45712e639599771f41e984b7e1ac45348d6ff8a1439c5e070adbed8722dd6"
         url "#{base_url}-linux-x64.tar.gz"
       else
-        sha256 "bb30c86deb8b67645a88c09afaad589f931bc1cb3390dc56048ec6dda59cfebd"
+        sha256 "5304a34152fe8c6353d158aa4fa8accdb600870343ef02bad8fd236b3911c80e"
         url "#{base_url}-linux-x64-baseline.tar.gz"
       end
     end
