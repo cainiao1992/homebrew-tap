@@ -1,9 +1,9 @@
 cask "ilspy" do
-  version "11.2.0,10050"
+  version "11.3.0,10298"
   release = version.csv.first
   build = version.csv.second
 
-  sha256 "3f027113aa25dd16ed7d6fc6539f28fcc795026014f66772af40367a3db9093c"
+  sha256 "b5357e3f15f818f47547a15377a6f91912905abb86a9fddf5ca9a1e4fb17e2aa"
 
   url "https://github.com/icsharpcode/ILSpy/releases/download/v#{release.major_minor}/ILSpy_macos-arm64_#{release}.#{build}.zip"
   name "ILSpy"
