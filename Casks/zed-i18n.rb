@@ -1,14 +1,14 @@
 cask "zed-i18n" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "1.32.0-i18n.1"
+  version "1.32.0-i18n.2"
   # As of 1.15.0-i18n.2 upstream ships language-agnostic universal builds
   # ("Zed-i18n-macos-<arch>.dmg" / "zed-i18n-linux-<arch>.tar.gz") that bundle
   # all locales, so the previous per-language assets are gone.
-  sha256 arm:          "2de5733dc96a6b8582502b24fadffc60017a6b441cbd5deb9c343d4c364ec8ef",
-         intel:        "1a4110d295872cd8adc1be22db888887e5dda9a6f330a282ca37f7397e779dbb",
-         arm64_linux:  "a82f0d84903cab160f8ec0a5772ff7de472779ea349999bcc9b825fa6583a6f4",
-         x86_64_linux: "23658d85541748a2792f2c1637ed270a4455bc04d01f5b3597bd85482a097464"
+  sha256 arm:          "8a6eb6fe80ef2e49a508a9420113d45c458269633bf1dc065f9e8975d5af94ae",
+         intel:        "f7c0ad3d870bfeccba01fe4be1c1e9c09e3ad5524f8c1e66917ddc569f16a81c",
+         arm64_linux:  "162ccc6bda79f3802fe5a48a3bd0aba55f22c74004d5d016c7c1a4cc1ec47b28",
+         x86_64_linux: "437fbc31954efc3332e2fe277122b145e45330b5d6d1ada1e29252e0db57fbf3"
 
   on_macos do
     url "https://github.com/LI-NA/zed-i18n/releases/download/v#{version}/Zed-i18n-macos-#{arch}.dmg"
