@@ -1,5 +1,5 @@
 cask "codebuddy-code" do
-  version "2.191.1"
+  version "2.191.3"
 
   # Every build shares the same release prefix and differs only in OS, CPU
   # architecture and libc suffix.
@@ -7,11 +7,11 @@ cask "codebuddy-code" do
 
   on_macos do
     on_arm do
-      sha256 "707d71f30f4817058e9f956bd913158106bed7cbb031b60a94e3f9d4bf6c795d"
+      sha256 "0e1167868c64173d06842ec3d689dae3b22d91fe77e12c7cdb773b75e9f55655"
       url "#{base_url}_Darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "ef35e0cce128194b6672545e29833050509edbcf45f259fd1d8fe0a65bafe286"
+      sha256 "b916603845c91c5f00b2901b54745244283ae5ea488eaa66f38057fc420d9cc1"
       url "#{base_url}_Darwin_x86_64.tar.gz"
     end
     depends_on macos: :ventura
@@ -19,19 +19,19 @@ cask "codebuddy-code" do
   on_linux do
     on_arm do
       if File.exist?("/lib/libc.musl-aarch64.so.1") || `ldd /bin/ls 2>&1`.include?("musl")
-        sha256 "5d8ed63c6958ccc716875e1324e7270570e8634c596f3bf0cf7813b0fdb4db3d"
+        sha256 "115037b12afadc5c598ba9cc4999d2a8e631c9870d31b1d16a5ff22a14a23671"
         url "#{base_url}_Linux_arm64_musl.tar.gz"
       else
-        sha256 "6252944c6773c9a4b3b20403500fc5ccecb56e0b8871c09240c46b3885c24018"
+        sha256 "c600d00084bce240a2b65f65a0e52c158d3b83b91b57aa17c5f26801d731cbb3"
         url "#{base_url}_Linux_arm64.tar.gz"
       end
     end
     on_intel do
       if File.exist?("/lib/libc.musl-x86_64.so.1") || `ldd /bin/ls 2>&1`.include?("musl")
-        sha256 "38471a183fc4d4c4c35a453cda9c6e9676ab3cb2776458457eb61c4633a28799"
+        sha256 "a0b4a6eb8990e7d460e04727ebb30cf7b1010b1627ccac9343c8b90941011a84"
         url "#{base_url}_Linux_x86_64_musl.tar.gz"
       else
-        sha256 "b52b5638ca3d69429c10c8dcdad3a55c023986a825f90302b49bb78c5d1c2613"
+        sha256 "85ef6dfce633a1aae0f4caaaaaf8564d5d67d77c53763d0cebd92a498bbd54f4"
         url "#{base_url}_Linux_x86_64.tar.gz"
       end
     end
