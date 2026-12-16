@@ -14,23 +14,23 @@ class Kuna < Formula
   # build has no runtime dependency at all. Only x86_64 ships a musl variant,
   # so arm64 Linux keeps the glibc build.
   # All four builds share one release prefix and differ only in OS/arch suffix.
-  base_url = "https://github.com/Noelo-Lab/kuna/releases/download/v1.1021/kuna-v1.1021"
+  base_url = "https://github.com/Noelo-Lab/kuna/releases/download/v1.1022/kuna-v1.1022"
 
   if OS.mac?
     if Hardware::CPU.arm?
       url "#{base_url}-macos-arm64.tar.gz"
-      sha256 "9b23d4a2f756eb84a89724bf69bfa100326fc9aa20aa87e626c14cf6b334de5e"
+      sha256 "600a464be7026bfa64afc5718f2518e947e89f5927459663410fa5df01814b43"
     else
       url "#{base_url}-macos-x86_64.tar.gz"
-      sha256 "cbc03f9f94075ae2e63b9af7afdf0a2e931961a52583e0df0ca6f64e80f2e9fa"
+      sha256 "f7bee7023b7f7638cbc164154701f0746382e8bdbdefc8337b9993da74a2f27c"
     end
   elsif OS.linux?
     if Hardware::CPU.arm?
       url "#{base_url}-linux-arm64.tar.gz"
-      sha256 "ace297f59f24aa3b3a4f8e10cf1dad96769179968c74af75b5ed3bb5be8eb9b1"
+      sha256 "5ca52d02a5bffcf7f0ab28092bb96cbe27653f27e949917324f5230b7b2d49c9"
     else
       url "#{base_url}-linux-x86_64-musl.tar.gz"
-      sha256 "27455d2ac382c246c7949dfadd58d634588f28c6fded8b91b95a8db41214072a"
+      sha256 "e0d93622a05daabf8c178ec7e2603d84134c934b718912cc1cf6c92cb3b78248"
     end
   end
 
