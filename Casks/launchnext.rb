@@ -1,6 +1,6 @@
 cask "launchnext" do
-  version "2.4.2"
-  sha256 "647c67cb94ec7b1d91ca612824eabf5bbc4cc81fbb02913bedb6919d4262645d"
+  version "2.4.3"
+  sha256 "5878152e28fb46d0b66ee434984ff20e3ebbb5bc00a9caf77512edfa489cb623"
 
   url "https://github.com/RoversX/LaunchNext/releases/download/#{version}/LaunchNext#{version}.zip"
   name "LaunchNext"
