@@ -1,7 +1,7 @@
 class Omp < Formula
   desc "Coding agent with the IDE wired in"
   homepage "https://omp.sh"
-  version "19.7.0"
+  version "19.8.1"
   license "MIT"
 
   livecheck do
@@ -13,12 +13,12 @@ class Omp < Formula
     on_arm do
       url "https://github.com/can1357/oh-my-pi/releases/download/v#{version}/omp-darwin-arm64",
           using: :nounzip
-      sha256 "f392147ef836de1982375d83b3449bf394fcadef0f5b849c008e660e17aea6ab" # omp-darwin-arm64
+      sha256 "7aa89b610053a585e8b5771dd8c7df030a17fb1c121d2650b0fd76628f03f011" # omp-darwin-arm64
     end
     on_intel do
       url "https://github.com/can1357/oh-my-pi/releases/download/v#{version}/omp-darwin-x64",
           using: :nounzip
-      sha256 "991ef3092f50100ccf9d70f42f01a52cd5f5b6f33e0cb5caf0b3a5451dabbe2a" # omp-darwin-x64
+      sha256 "739e13ab8993269b491ade83dcd857b0233674ec9c9b11ca04b6dd0a9b432c69" # omp-darwin-x64
     end
   end
 
@@ -26,12 +26,12 @@ class Omp < Formula
     on_arm do
       url "https://github.com/can1357/oh-my-pi/releases/download/v#{version}/omp-linux-arm64",
           using: :nounzip
-      sha256 "00f305e4c1f233ff96893ed0c2483a00caa2b73277da087e3d6284c4c9372435" # omp-linux-arm64
+      sha256 "f2d759f88b2772c9f6c3b6aff0497f7385de96ab06e56f713da9436a31a5cfd9" # omp-linux-arm64
     end
     on_intel do
       url "https://github.com/can1357/oh-my-pi/releases/download/v#{version}/omp-linux-x64",
           using: :nounzip
-      sha256 "105989583211dddb13a9c56c0e671f380e33f15ab7f7e4a04250e7eaa441a216" # omp-linux-x64
+      sha256 "b6e99a87cb1f772f01a340c24b2e67d778a10928d3ba28191b42ed1a1130ab00" # omp-linux-x64
     end
   end
 
