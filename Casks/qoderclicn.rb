@@ -1,14 +1,14 @@
 cask "qoderclicn" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.2.0"
+  version "1.2.1"
   # All builds share the same release prefix and differ only in OS/arch.
   base_url = "https://static.qoder.com.cn/qoder-cli-cn/releases/#{version}/qoderclicn"
 
-  sha256 arm:          "f49a88c335fe0997523cb056d78f2eba287b0cab1c970f8cddb0a3a3cf98a942",
-         x86_64:       "5c27cf20435739a07dfd44a8739b8c1458ea4e82e52bd770575a5d31c3e18bbd",
-         arm64_linux:  "44e597ea0f0a3123aa5c64f5b59de68fccaaa4eae4d3dcf0621e8fff653e4f77",
-         x86_64_linux: "b7cdfba1d055bb2244593e1e4022e673a415a3f895a2220518cdcdb02be74a72"
+  sha256 arm:          "bf5b330272becf63048d451036a774ce9fc4679ec264d3286332bc7b7a57597b",
+         x86_64:       "7fedca3d72348bdf267f00a62b9c0906f7581bf084f7a320d1adaa37c6cde7ee",
+         arm64_linux:  "7d2c5fb1f48e56f64207132f26af8a66d98c2240297eeb2e93cf2696508815db",
+         x86_64_linux: "a59120c5f41ec79b9a515e00ceb91de98e74c40d6d07102160e0926f6cc770a4"
 
   on_macos do
     url "#{base_url}-darwin-#{arch}.tar.gz"
