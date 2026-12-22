@@ -1,7 +1,7 @@
 cask "apkstudio" do
-  version "6.3.0"
-  sha256 intel:        "5fbeebc2454eb1c08e4d490d4097111bcd5d46358b0db8f412a200a2a7133c15",
-         x86_64_linux: "2c7ce8cb1a1b138468bd8da1690ec23a18422205dc07a311b8ec16a228ef8df6"
+  version "6.4.0"
+  sha256 intel:        "05e1fee0a0b05a3c2863d93b7e5f54c633a76ee131d81522f11d92e7b4ed6929",
+         x86_64_linux: "dea24c8d820b94f959379393351605e4dee96fced7139b49de45210ebd14e9c9"
 
   on_macos do
     url "https://github.com/vaibhavpandeyvpz/apkstudio/releases/download/v#{version}/ApkStudio-macOS-x64.dmg"
