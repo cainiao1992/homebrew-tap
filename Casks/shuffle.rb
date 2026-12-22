@@ -1,6 +1,6 @@
 cask "shuffle" do
-  version "0.5.8"
-  sha256 "6c5e4fd95f38efbfe204c00ef9a08c5336e93d3e7eb14bf9fe062d5c9c6496b1"
+  version "0.5.10"
+  sha256 "4816ddd00a587d22dfe7bbe54c7783f0bdcea10afb17065cf3b72682ee633fc1"
 
   url "https://github.com/WizenPainter/shuffle/releases/download/v#{version}/Shuffle-#{version}.dmg"
   name "Shuffle"
