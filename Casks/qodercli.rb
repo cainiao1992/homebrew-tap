@@ -1,14 +1,14 @@
 cask "qodercli" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.2.5"
+  version "1.2.6"
   # All builds share the same release prefix and differ only in OS/arch.
   base_url = "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/#{version}/qodercli"
 
-  sha256 arm:          "764537eda9b0a2262a672a766d50055b863bd1361d7ad342ca1a3966435b1e0d",
-         x86_64:       "5d54673f64fa5e343e7006e4355c2c0c09b194b3c0c72bb13ba55ed8b2c80354",
-         arm64_linux:  "b82439142ec015016d3b255e36037ca2414268329e37ed377ae19b745837bebd",
-         x86_64_linux: "9bad09992359d2f7503aec7119e6a0149f5c67ea8db08af09dee2fff7fece30e"
+  sha256 arm:          "ae12f1548876aa02f7fa37efa446dd9302a3963ea073d4e9ecb865555c499581",
+         x86_64:       "035d013ab1272dbab277205f268256e3253492d9719061616ae2e73e495f3e2f",
+         arm64_linux:  "e9e359f04254e5fefd8a2bffd4913d3f2c0239332fb1aeb9b77d3ee1b146863a",
+         x86_64_linux: "c567733e1f45b5d3da5b6428c384578d0161d6b68459c8d08889cbc9b13fb0ac"
 
   on_macos do
     url "#{base_url}-darwin-#{arch}.tar.gz"
