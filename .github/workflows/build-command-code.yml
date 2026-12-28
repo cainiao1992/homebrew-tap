@@ -1,0 +1,176 @@
+name: Build command-code
+
+# Follows the npm command-code package: upstream ships no standalone binaries,
+# so a daily check builds the latest npm version into self-contained `cmd`
+# executables with `bun build --compile` (.github/scripts/command-code/build-command-code.sh)
+# and publishes them as a tap release that Casks/command-code.rb picks up.
+# The npm registry has no release events, so the scheduled check polls it;
+# manual dispatch can force-build any version.
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "npm version to build; empty = latest, already-built versions are skipped"
+        required: false
+        default: ""
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: Check npm version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      should_build: ${{ steps.check.outputs.should_build }}
+
+    steps:
+      - name: Check for new npm version
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_VERSION" ]; then
+            # Manual dispatch always builds the requested version. Reject
+            # anything that is not a plain npm semver before it can reach
+            # run blocks, release tags or shell interpolation downstream.
+            if ! [[ "$INPUT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]]; then
+              echo "::error::invalid version '$INPUT_VERSION'"
+              exit 1
+            fi
+            echo "version=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          version=$(curl -fsSL https://registry.npmjs.org/command-code/latest | jq -r .version)
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::registry returned invalid version '$version'"
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/command-code-$version" >/dev/null 2>&1; then
+            echo "command-code-$version already built; skipping"
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new npm version $version; building"
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: check
+    if: needs.check.outputs.should_build == 'true'
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # darwin legs run the build script natively on macOS runners;
+          # linux legs run inside alpine containers on the same runner.
+          # Each leg builds the two targets its runner can produce.
+          - { name: darwin-arm64, runner: macos-15,     targets: "darwin-arm64 darwin-x64" }
+          - { name: linux-x64,    runner: ubuntu-latest, targets: "linux-arm64 linux-x64" }
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install bun (darwin)
+        if: runner.os == 'macOS'
+        uses: oven-sh/setup-bun@v2
+
+      - name: Build targets
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+          TARGETS: ${{ matrix.targets }}
+          BUILD_COMMAND_CODE_WORKDIR: ${{ github.workspace }}/.build
+        run: |
+          set -euo pipefail
+          bash .github/scripts/command-code/build-command-code.sh "$VERSION" $TARGETS
+          mkdir -p out
+          for t in $TARGETS; do cp ".build/out/cmd-$VERSION-$t.tar.gz" out/; done
+          ls -lh out/
+
+      - name: Smoke test
+        if: runner.os == 'macOS'
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          tar -xzf "out/cmd-$VERSION-darwin-arm64.tar.gz"
+          "./cmd-$VERSION-darwin-arm64" --version
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.name }}
+          path: out/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist
+
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          gh release create "command-code-$VERSION" \
+            --title "command-code $VERSION" \
+            --notes "Standalone Command Code CLI binaries, built from the npm package [command-code@$VERSION](https://www.npmjs.com/package/command-code/v/$VERSION) with \`bun build --compile\`.
+
+          | Asset | OS | Arch |
+          | --- | --- | --- |
+          | cmd-$VERSION-darwin-arm64.tar.gz | macOS | arm64 |
+          | cmd-$VERSION-darwin-x64.tar.gz | macOS | x86_64 |
+          | cmd-$VERSION-linux-arm64.tar.gz | Linux (musl) | arm64 |
+          | cmd-$VERSION-linux-x64.tar.gz | Linux (musl) | x86_64 |
+
+          No Node.js required." \
+            dist/cmd-$VERSION-darwin-arm64.tar.gz \
+            dist/cmd-$VERSION-darwin-x64.tar.gz \
+            dist/cmd-$VERSION-linux-arm64.tar.gz \
+            dist/cmd-$VERSION-linux-x64.tar.gz ||
+          gh release upload "command-code-$VERSION" --clobber dist/cmd-$VERSION-*.tar.gz
+
+      - name: Update Casks/command-code.rb
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          SHA_DARWIN_ARM=$(sha256sum "dist/cmd-$VERSION-darwin-arm64.tar.gz" | cut -d' ' -f1)
+          SHA_DARWIN_X64=$(sha256sum "dist/cmd-$VERSION-darwin-x64.tar.gz" | cut -d' ' -f1)
+          SHA_LINUX_ARM=$(sha256sum "dist/cmd-$VERSION-linux-arm64.tar.gz" | cut -d' ' -f1)
+          SHA_LINUX_X64=$(sha256sum "dist/cmd-$VERSION-linux-x64.tar.gz" | cut -d' ' -f1)
+          ruby .github/scripts/command-code/update-command-code-cask.rb "$VERSION" \
+            "$SHA_DARWIN_ARM" "$SHA_DARWIN_X64" "$SHA_LINUX_ARM" "$SHA_LINUX_X64"
+
+      - name: Commit cask
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Casks/command-code.rb
+          git diff --cached --quiet || git commit -m "command-code $VERSION"
+          git pull --rebase origin main
+          git push origin main
