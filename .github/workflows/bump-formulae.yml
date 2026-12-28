@@ -87,7 +87,7 @@ jobs:
                 # cask"; multi-variant casks need that nesting, so re-download
                 # their variants with the tap script instead.
                 echo "bump-cask-pr could not update $name; retrying with bump-cask.rb"
-                if ! brew ruby .github/scripts/bump-cask.rb "$name" "$version"; then
+                if ! brew ruby .github/scripts/homebrew/bump-cask.rb "$name" "$version"; then
                   FAILED+=("$name")
                 fi
               fi
@@ -98,7 +98,7 @@ jobs:
               # Multi-variant formulae also need it: `brew bump-formula-pr` only
               # rewrites the root `url`/`sha256`, leaving per-platform overrides
               # stale.
-              if ! brew ruby .github/scripts/bump-formula.rb "$name" "$version"; then
+              if ! brew ruby .github/scripts/homebrew/bump-formula.rb "$name" "$version"; then
                 FAILED+=("$name")
               fi
             elif ! brew bump-formula-pr \

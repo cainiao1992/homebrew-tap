@@ -181,7 +181,7 @@ jobs:
           VERSION="${{ needs.build.outputs.version }}"
           SHA_ARM=$(sha256sum "dist/Zeal-$VERSION-macos-arm64.tar.xz" | cut -d' ' -f1)
           SHA_X64=$(sha256sum "dist/Zeal-$VERSION-macos-x64.tar.xz" | cut -d' ' -f1)
-          ruby .github/scripts/update-zeal-cask.rb "$VERSION" "$SHA_ARM" "$SHA_X64"
+          ruby .github/scripts/homebrew/update-zeal-cask.rb "$VERSION" "$SHA_ARM" "$SHA_X64"
 
       - name: Commit cask
         run: |

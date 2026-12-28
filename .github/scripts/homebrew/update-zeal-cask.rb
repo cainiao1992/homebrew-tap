@@ -9,7 +9,7 @@
 version, sha_arm, sha_intel = ARGV
 raise "usage: update-zeal-cask.rb <version> <sha256_arm64> <sha256_x64>" unless version && sha_arm && sha_intel
 
-path = File.expand_path("../../Casks/zeal.rb", __dir__)
+path = File.expand_path("../../../Casks/zeal.rb", __dir__)
 before = File.read(path)
 
 content = before.dup
