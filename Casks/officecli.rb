@@ -2,11 +2,11 @@ cask "officecli" do
   arch arm: "arm64", intel: "x64"
   os macos: "mac", linux: "linux"
 
-  version "1.0.167"
-  sha256 arm:          "1853bbdd313d5b01854ace3a92bccf460f6c9e22290567a8cc2b240242a3093e",
-         x86_64:       "9dcb32827d80299c6f20b82bff6db13360c303fe2e1e050be8d1c013c625bf45",
-         arm64_linux:  "c90042589a2c94a03797bbacbcec79141434fec8940fa970a153d95ce19f446e",
-         x86_64_linux: "9ed340e1ca20cb4a99f6d970777d835d01b4f5860dbf48c03551b521912f2505"
+  version "1.0.168"
+  sha256 arm:          "333fe8b946263a4e30d69a606c82f9d4dbcb9c01af6c16e70392b2b05cad4853",
+         x86_64:       "5722c997ffa8cc6cf8b3351e5a406cd5d576c737b9a0514d8d251c8fcde25a45",
+         arm64_linux:  "97a407137bb255cfd374fa4eebf6fa95d9e5903a11c8e7aaf3b80ddf9ef1dedb",
+         x86_64_linux: "5b0a99e4dced4629da50bfd5e8d0cdb3c90b78bcb939636164753d094513747c"
 
   url "https://github.com/iOfficeAI/OfficeCLI/releases/download/v#{version}/officecli-#{os}-#{arch}"
   name "OfficeCLI"
