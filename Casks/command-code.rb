@@ -31,10 +31,7 @@ cask "command-code" do
   homepage "https://commandcode.ai/"
 
   livecheck do
-    url "https://registry.npmjs.org/command-code/latest"
-    strategy :json do |json|
-      json["version"]
-    end
+    skip "Built from source by build-command-code.yml; releases are cut by CI"
   end
 
   # The bundled @vscode/ripgrep npm package cannot be embedded, so the CLI

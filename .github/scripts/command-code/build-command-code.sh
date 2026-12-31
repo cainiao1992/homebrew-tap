@@ -11,8 +11,7 @@
 # the SHA-256 values for the cask.
 #
 # Requirements:
-#   - bun (darwin builds)
-#   - docker (linux builds; alpine image, binaries link musl + libstdc++)
+#   - bun (cross-compiles every target; Linux binaries are musl-linked)
 set -euo pipefail
 
 version="${1:?usage: build-command-code.sh <version> [target...]}"
@@ -29,7 +28,10 @@ work_dir="${BUILD_COMMAND_CODE_WORKDIR:-${TMPDIR:-/tmp}/command-code-build-$$}"
 out_dir="$work_dir/out"
 mkdir -p "$out_dir"
 # Set KEEP=1 to keep the work dir (artifacts + logs) for debugging.
-[ "${KEEP:-0}" = "1" ] || trap 'rm -rf "$work_dir"' EXIT
+cleanup() {
+  [ "${KEEP:-0}" = "1" ] || find "$work_dir" -mindepth 1 -maxdepth 1 ! -name out -exec rm -rf {} +
+}
+trap cleanup EXIT
 
 # Resolve before the cd below: $0 may be a relative path.
 script_dir="$(cd "$(dirname "$0")" && pwd)"
@@ -77,19 +79,14 @@ build_darwin() {
 }
 
 build_linux() {
-  docker run --rm --platform "linux/$2" -v "$work_dir":/work -v "$out_dir":/out \
-    alpine:3.21 /bin/sh -c '
-      apk add --no-cache nodejs npm libstdc++ >/dev/null
-      npm i -g bun@1.5.0 >/dev/null 2>&1
-      cd /work/package
-      bun build --compile --target="bun-'"$3"'" --outfile "/out/cmd-'"$version"'-'"$3"'" ./entry.mjs'
+  bun build --compile --target="bun-linux-$1-musl" --outfile "$out_dir/cmd-$version-linux-$1" ./entry.mjs
 }
 
 for t in "${targets[@]}"; do
   echo "==> Building $t"
   case "$t" in
     darwin-*) build_darwin "$t" ;;
-    linux-*) build_linux linux "$([ "${t##*-}" = arm64 ] && echo arm64 || echo amd64)" "$t" ;;
+    linux-*) build_linux "${t#linux-}" ;;
   esac
 done
 

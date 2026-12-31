@@ -75,7 +75,7 @@ jobs:
       matrix:
         include:
           # darwin legs run the build script natively on macOS runners;
-          # linux legs run inside alpine containers on the same runner.
+          # linux legs cross-compile both targets with bun on the same runner.
           # Each leg builds the two targets its runner can produce.
           - { name: darwin-arm64, runner: macos-15,     targets: "darwin-arm64 darwin-x64" }
           - { name: linux-x64,    runner: ubuntu-latest, targets: "linux-arm64 linux-x64" }
@@ -83,9 +83,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install bun (darwin)
-        if: runner.os == 'macOS'
+      - name: Install bun
         uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
 
       - name: Build targets
         env:
